@@ -83,11 +83,15 @@
     "react-native-builder-bob": "^0.44.1",
     "release-it": "^21.1.1",
     "turbo": "^2.11.10",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "react-native-safe-area-context": "^5.11.1",
+    "react-native-webview": "^14.0.1"
   },
   "peerDependencies": {
     "react": "*",
-    "react-native": "*"
+    "react-native": "*",
+    "react-native-safe-area-context": "^5.11.1",
+    "react-native-webview": "^14.0.1"
   },
   "workspaces": [
     "example"
@@ -174,7 +178,5 @@
     "version": "0.64.0"
   },
   "dependencies": {
-    "react-native-safe-area-context": "^5.11.1",
-    "react-native-webview": "^14.0.1"
   }
 }
