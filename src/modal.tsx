@@ -12,10 +12,9 @@ import WebViewModule, { type WebViewProps, type WebViewMessageEvent } from 'reac
 import type { AmsaConnectParams, CallCloseEvent, CallEndedEvent, CallErrorEvent, CallEvents, CallStartedEvent } from './types';
 
 const VERSION = '1.0.0';
-// const CONNECT_URL = 'https://call.useamsa.com';
-const CONNECT_URL = 'http://localhost:3002';
+const CONNECT_URL = 'https://call.useamsa.com';
 const SOURCE_CONNECTION = 'amsa-connect';
-const SOURCE_SDK = '@useamsa/react'; // Or keep '@useamsa/react' if backend strictly checks that string
+const SOURCE_SDK = '@useamsa/react-native';
 const LOCAL_HOSTS = ["localhost", "127.0.0.1", "[::1]"];
 
 export interface AmsaConnectConfig {
@@ -50,15 +49,12 @@ export const AmsaConnectModal: React.FC<AmsaConnectConfig> = ({ visible, onHide,
         onHide();
     }
 
-    // Validate publicKey when modal opens (mirrors your fail() logic)
     useEffect(() => {
         if (visible && !publicKey) onError({ code: 'INVALID_KEY', message: '[amsa] A valid publicKey is required.' });
     }, [visible, publicKey]);
 
     if (!visible || !publicKey) return null;
 
-    // 1. Bridge script injected BEFORE call.useamsa.com loads:
-    // Routes window.parent.postMessage() from the webpage to React Native's onMessage handler
     const bridgeBeforeLoad = `
     (function() {
         var origPostMessage = window.parent.postMessage.bind(window.parent);
@@ -80,15 +76,12 @@ export const AmsaConnectModal: React.FC<AmsaConnectConfig> = ({ visible, onHide,
             var secure = url.protocol === "https:" || (local && url.protocol === "http:");
             if (!secure) return null;
 
-            // url.searchParams.set("key", publicKey);
             return { src: url.toString(), origin: url.origin };
         } catch (error) {
             return null;
         }
     }
 
-    // 2. Send the "init" payload as an actual JS object (not a JSON string)
-    // so call.useamsa.com receives the exact same event.data structure it expects from an iframe
     const sendInitToWebView = () => {
         const initPayload = {
             source: SOURCE_SDK, type: 'init', payload: {
@@ -109,7 +102,6 @@ export const AmsaConnectModal: React.FC<AmsaConnectConfig> = ({ visible, onHide,
         webViewRef.current?.injectJavaScript(script);
     };
 
-    // 3. Handle messages coming FROM call.useamsa.com
     const handleMessage = (event: WebViewMessageEvent) => {
         console.log("Received: ", event)
         if (!event.nativeEvent.url.startsWith(CONNECT_URL)) return;
@@ -149,7 +141,7 @@ export const AmsaConnectModal: React.FC<AmsaConnectConfig> = ({ visible, onHide,
             visible={visible}
             transparent={true}
             animationType="fade"
-            onRequestClose={() => onClose({ status: "DISMISSED" })} // Handles Android hardware back button (replaces Escape key)
+            onRequestClose={() => onClose({ status: "DISMISSED" })}
         >
             {
                 visible && (
@@ -159,20 +151,17 @@ export const AmsaConnectModal: React.FC<AmsaConnectConfig> = ({ visible, onHide,
                             source={{ uri: CONNECT_URL }}
                             style={[styles.webview, { opacity: isLoading ? 0 : 1 }]}
                             injectedJavaScriptBeforeContentLoaded={bridgeBeforeLoad}
-                            //   injectedJavaScriptBeforeContentLoaded={debuggingScript}
                             onMessage={handleMessage}
                             onLoadEnd={() => setIsLoading(false)}
-                            // Required for browser audio / WebRTC calls on iOS & Android:
                             javaScriptEnabled={true}
                             domStorageEnabled={true}
                             allowsInlineMediaPlayback={true}
                             mediaPlaybackRequiresUserAction={false}
-                            mediaCapturePermissionGrantType="grant" // Auto-grants mic permission on iOS 15+
+                            mediaCapturePermissionGrantType="grant"
                             originWhitelist={['*']}
                             cacheEnabled={false}
                         />
 
-                        {/* Loader overlay (replaces your spinner + cancel button while loading) */}
                         {isLoading && (
                             <View style={styles.loaderOverlay}>
                                 <ActivityIndicator size="large" color="#ffffff" />
