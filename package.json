@@ -1,6 +1,6 @@
 {
   "name": "@useamsa/react-native",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Official Amsa ReactNative SDK",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
@@ -172,5 +172,9 @@
       "vite"
     ],
     "version": "0.64.0"
+  },
+  "dependencies": {
+    "react-native-safe-area-context": "^5.11.1",
+    "react-native-webview": "^14.0.1"
   }
 }

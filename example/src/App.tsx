@@ -1,13 +1,17 @@
 import { Text, View, StyleSheet } from 'react-native';
-import { multiply } from '@useamsa/react-native';
-
-const result = multiply(3, 7);
+import { AmsaProvider } from '@useamsa/react-native';
+import { AmsaButton } from './button';
 
 export default function App() {
+
   return (
-    <View style={styles.container}>
-      <Text>Result: {result}</Text>
-    </View>
+    <AmsaProvider publicKey='pk_1a2euhJmEKS1bod1OBtw8G2L0W4Hmh9l'>
+      <View style={styles.container}>
+        <Text>Result: Test</Text>
+
+        <AmsaButton />
+      </View>
+    </AmsaProvider>
   );
 }
 
@@ -16,5 +20,11 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'white'
   },
+  button: {
+    width: 100,
+    height: 30,
+    backgroundColor: 'black'
+  }
 });
