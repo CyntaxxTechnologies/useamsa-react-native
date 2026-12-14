@@ -1,12 +1,5 @@
 export type AmsaConfig = {
     publicKey: string;
-    retry?: ScriptDownloadRetryStrategy;
-}
-
-export type AmsaConnectParams = {
-    publicKey: string;
-    params: OpenCallParams;
-    events?: CallEvents;
 }
 
 export type OpenCallParams = {
@@ -65,9 +58,4 @@ export type AmsaContextValue = {
     openCall: (params: OpenCallParams, events?: CallEvents) => Promise<void>;
     closeCall: () => void;
     getAvailability: () => Promise<AvailabilityResult>;
-}
-
-export interface ScriptDownloadRetryStrategy {
-    maxAttempt?: number;
-    interval?: number;
 }

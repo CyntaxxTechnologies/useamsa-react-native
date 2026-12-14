@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react';
-import type { AmsaConnectParams, AvailabilityResult, CallEvents, OpenCallParams } from './types';
+import type { AvailabilityResult, CallEvents, OpenCallParams } from './types';
 import { AmsaConnectModal } from './modal';
 import { AmsaContext } from './use';
 import { Platform, PermissionsAndroid } from 'react-native';
 
 export const AmsaProvider = ({ children, publicKey }: { children: ReactNode, publicKey: string }) => {
     const [isOpen, setIsOpen] = useState(false);
-    const [params, setParams] = useState<AmsaConnectParams | null>();
+    const [params, setParams] = useState<OpenCallParams | null>();
     const [events, setEvents] = useState<CallEvents | null>();
 
     async function openCall(data: OpenCallParams, events?: CallEvents): Promise<void> {
@@ -21,9 +21,7 @@ export const AmsaProvider = ({ children, publicKey }: { children: ReactNode, pub
             }
         }
 
-        const paramData: AmsaConnectParams = { publicKey, params: data, events }
-
-        setParams(paramData);
+        setParams(data);
         setEvents(events);
         setIsOpen(true);
     }

@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import WebViewModule, { type WebViewProps, type WebViewMessageEvent } from 'react-native-webview';
-import type { AmsaConnectParams, CallCloseEvent, CallEndedEvent, CallErrorEvent, CallEvents, CallStartedEvent } from './types';
+import type { CallCloseEvent, CallEndedEvent, CallErrorEvent, CallEvents, CallStartedEvent, OpenCallParams } from './types';
 
 const VERSION = '1.0.0';
 const CONNECT_URL = 'https://call.useamsa.com';
@@ -21,7 +21,7 @@ export interface AmsaConnectConfig {
     visible: boolean;
     onHide: () => void;
     publicKey: string;
-    params?: AmsaConnectParams | null;
+    params?: OpenCallParams | null;
     events?: CallEvents | null;
 }
 
