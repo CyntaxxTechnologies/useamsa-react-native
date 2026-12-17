@@ -39,7 +39,7 @@ export const AmsaProvider = ({ children, publicKey }: { children: ReactNode, pub
 
         const result = await response.json();
 
-        return { isAvailable: result.data.isOpen, waitTimeInMinutes: result.data.waitTimeInMinutes };
+        return { isAvailable: result.data.isOpen, waitTimeInSeconds: result.data.waitTimeInSeconds };
     }
 
     return (

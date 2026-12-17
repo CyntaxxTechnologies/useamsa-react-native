@@ -11,7 +11,7 @@ export const AmsaButton = () => {
             const res = await amsa.getAvailability();
             console.log(res);
 
-            setData(`A: ${res.isAvailable ? "Available" : "Unavailable"} | W: ${res.waitTimeInMinutes}`);
+            setData(`A: ${res.isAvailable ? "Available" : "Unavailable"} | W: ${res.waitTimeInSeconds}`);
         }
 
         check();
